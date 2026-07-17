@@ -202,9 +202,9 @@ This research focuses on **non-critical industrial automation** (SIL 0 applicati
 
 **Muhammad Nabil Farrell**
 - Electrical Engineering Graduate, Hasanuddin University
-- Email: [your-email]
-- LinkedIn: [your-linkedin]
-- GitHub: [your-github]
+- Email: nabilfarrellid@gmail.com
+- LinkedIn: [linkedin.com/in/nabil-farrell](https://www.linkedin.com/in/nabil-farrell/)
+- GitHub: [github.com/NabilFarrell](https://github.com/NabilFarrell)
 
 ---
 

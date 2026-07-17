@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:ns1="http://www.plcopen.org/xml/tc6_0201">
+  <fileHeader companyName="Muhammad Nabil Farrell" productName="OpenPLC ESP32 Validation" productVersion="1" creationDateTime="2026-07-17T16:10:31"/>
+  <contentHeader name="IOLatencyTest" modificationDateTime="2026-07-17T16:10:31">
+    <coordinateInfo>
+      <fbd><scaling x="16" y="16"/></fbd>
+      <ld><scaling x="16" y="16"/></ld>
+      <sfc><scaling x="16" y="16"/></sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="main" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="TON0">
+              <type><derived name="TON"/></type>
+            </variable>
+            <variable name="TON0PT">
+              <type><TIME/></type>
+              <initialValue><simpleValue value="T#50ms"/></initialValue>
+            </variable>
+            <variable name="TON0_Out">
+              <type><BOOL/></type>
+            </variable>
+            <variable name="TON1">
+              <type><derived name="TON"/></type>
+            </variable>
+            <variable name="TON1PT">
+              <type><TIME/></type>
+              <initialValue><simpleValue value="T#50ms"/></initialValue>
+            </variable>
+            <variable name="TON1_Out">
+              <type><BOOL/></type>
+            </variable>
+            <variable name="PulseOut1" address="%QX0.0">
+              <type><BOOL/></type>
+            </variable>
+            <variable name="PulseOut2" address="%QX0.1">
+              <type><BOOL/></type>
+            </variable>
+            <variable name="PulseIn" address="%IX0.0">
+              <type><BOOL/></type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="1" width="3" height="40">
+              <position x="0" y="30"/>
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20"/>
+              </connectionPointOut>
+            </leftPowerRail>
+            <leftPowerRail localId="2" width="3" height="40">
+              <position x="0" y="204"/>
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20"/>
+              </connectionPointOut>
+            </leftPowerRail>
+            <leftPowerRail localId="3" width="3" height="40">
+              <position x="0" y="324"/>
+              <connectionPointOut formalParameter="">
+                <relPosition x="3" y="20"/>
+              </connectionPointOut>
+            </leftPowerRail>
+            <rightPowerRail localId="4" width="3" height="40">
+              <position x="626" y="324"/>
+              <connectionPointIn>
+                <relPosition x="3" y="20"/>
+                <connection refLocalId="20" formalParameter="output">
+                  <position x="297" y="344"/>
+                  <position x="516" y="344"/>
+                </connection>
+              </connectionPointIn>
+            </rightPowerRail>
+            <rightPowerRail localId="5" width="3" height="40">
+              <position x="626" y="458"/>
+              <connectionPointIn>
+                <relPosition x="3" y="20"/>
+                <connection refLocalId="21" formalParameter="output">
+                  <position x="297" y="478"/>
+                  <position x="516" y="478"/>
+                </connection>
+              </connectionPointIn>
+            </rightPowerRail>
+            <block localId="10" typeName="TON" instanceName="TON0" width="66" height="100" executionOrderId="0">
+              <position x="257" y="308"/>
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <relPosition x="0" y="36"/>
+                    <connection refLocalId="11" formalParameter="output">
+                      <position x="257" y="344"/>
+                      <position x="92" y="344"/>
+                    </connection>
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <relPosition x="0" y="76"/>
+                    <connection refLocalId="30">
+                      <position x="257" y="384"/>
+                      <position x="307" y="384"/>
+                    </connection>
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables/>
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut><relPosition x="66" y="36"/></connectionPointOut>
+                </variable>
+                <variable formalParameter="ET">
+                  <connectionPointOut><relPosition x="66" y="76"/></connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <block localId="12" typeName="TON" instanceName="TON1" width="66" height="100" executionOrderId="0">
+              <position x="257" y="442"/>
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <relPosition x="0" y="36"/>
+                    <connection refLocalId="13" formalParameter="output">
+                      <position x="257" y="478"/>
+                      <position x="92" y="478"/>
+                    </connection>
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <relPosition x="0" y="76"/>
+                    <connection refLocalId="31">
+                      <position x="257" y="518"/>
+                      <position x="307" y="518"/>
+                    </connection>
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables/>
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut><relPosition x="66" y="36"/></connectionPointOut>
+                </variable>
+                <variable formalParameter="ET">
+                  <connectionPointOut><relPosition x="66" y="76"/></connectionPointOut>
+                </variable>
+              </outputVariables>
+            </block>
+            <contact localId="11" negated="true" width="24" height="24">
+              <position x="68" y="38"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="1" formalParameter="left-rail">
+                  <position x="68" y="50"/>
+                  <position x="3" y="50"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="24" y="12"/></connectionPointOut>
+              <variable>TON1_Out</variable>
+            </contact>
+            <contact localId="13" negated="false" width="24" height="24">
+              <position x="68" y="212"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="2" formalParameter="left-rail">
+                  <position x="68" y="224"/>
+                  <position x="3" y="224"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="24" y="12"/></connectionPointOut>
+              <variable>TON0_Out</variable>
+            </contact>
+            <contact localId="14" negated="false" width="24" height="24">
+              <position x="72" y="332"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="3" formalParameter="left-rail">
+                  <position x="72" y="344"/>
+                  <position x="3" y="344"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="24" y="12"/></connectionPointOut>
+              <variable>TON0_Out</variable>
+            </contact>
+            <contact localId="15" negated="false" width="24" height="24">
+              <position x="72" y="424"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="3" formalParameter="left-rail">
+                  <position x="72" y="436"/>
+                  <position x="27" y="436"/>
+                  <position x="27" y="344"/>
+                  <position x="3" y="344"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="24" y="12"/></connectionPointOut>
+              <variable>PulseIn</variable>
+            </contact>
+            <coil localId="20" negated="false" width="28" height="24">
+              <position x="488" y="332"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="10" formalParameter="Q">
+                  <position x="488" y="344"/>
+                  <position x="323" y="344"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="28" y="12"/></connectionPointOut>
+              <variable>TON0_Out</variable>
+            </coil>
+            <coil localId="21" negated="false" width="28" height="24">
+              <position x="488" y="466"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="12" formalParameter="Q">
+                  <position x="488" y="478"/>
+                  <position x="323" y="478"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="28" y="12"/></connectionPointOut>
+              <variable>TON1_Out</variable>
+            </coil>
+            <coil localId="22" negated="false" width="28" height="24">
+              <position x="186" y="332"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="14" formalParameter="output">
+                  <position x="186" y="344"/>
+                  <position x="96" y="344"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="28" y="12"/></connectionPointOut>
+              <variable>PulseOut1</variable>
+            </coil>
+            <coil localId="23" negated="false" width="28" height="24">
+              <position x="186" y="424"/>
+              <connectionPointIn>
+                <relPosition x="0" y="12"/>
+                <connection refLocalId="15" formalParameter="output">
+                  <position x="186" y="436"/>
+                  <position x="96" y="436"/>
+                </connection>
+              </connectionPointIn>
+              <connectionPointOut><relPosition x="28" y="12"/></connectionPointOut>
+              <variable>PulseOut2</variable>
+            </coil>
+            <inVariable localId="30" width="80" height="32" negated="false">
+              <position x="147" y="368"/>
+              <connectionPointOut><relPosition x="80" y="16"/></connectionPointOut>
+              <expression>TON0PT</expression>
+            </inVariable>
+            <inVariable localId="31" width="80" height="32" negated="false">
+              <position x="147" y="502"/>
+              <connectionPointOut><relPosition x="80" y="16"/></connectionPointOut>
+              <expression>TON1PT</expression>
+            </inVariable>
+          </LD>
+        </body>
+        <documentation>
+          <xhtml:p><![CDATA[Pulse Generator for I/O Latency Measurement. TON0 and TON1 create 50ms square wave. PulseOut1 drives physical output, PulseIn reads it back via loopback, PulseOut2 shows response.]]></xhtml:p>
+        </documentation>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Config0">
+        <resource name="Res0">
+          <task name="task0" priority="1" interval="T#1ms">
+            <pouInstance name="instance0" typeName="main"/>
+          </task>
+        </resource>
+      </configuration>
+    </configurations>
+  </instances>
+</project>
